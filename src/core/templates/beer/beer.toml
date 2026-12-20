@@ -1,0 +1,32 @@
+[colors]
+background = "{{colors.terminal_background.default.hex}}"
+bright = [
+  "{{colors.terminal_bright_black.default.hex}}",
+  "{{colors.terminal_bright_red.default.hex}}",
+  "{{colors.terminal_bright_green.default.hex}}",
+  "{{colors.terminal_bright_yellow.default.hex}}",
+  "{{colors.terminal_bright_blue.default.hex}}",
+  "{{colors.terminal_bright_magenta.default.hex}}",
+  "{{colors.terminal_bright_cyan.default.hex}}",
+  "{{colors.terminal_bright_white.default.hex}}",
+]
+cursor = "{{colors.terminal_cursor.default.hex}}"
+
+foreground = "{{colors.terminal_foreground.default.hex}}"
+tab-active-background = "{{colors.primary.default.hex}}"
+tab-active-foreground = "{{colors.on_primary.default.hex}}"
+tab-background = "{{colors.terminal_background.default.hex | darken 0.05}}"
+tab-foreground = "{{colors.terminal_foreground.default.hex}}"
+tab-unread = "{{colors.secondary_container.default.hex}}"
+regular = [
+  "{{colors.terminal_normal_black.default.hex}}",
+  "{{colors.terminal_normal_red.default.hex}}",
+  "{{colors.terminal_normal_green.default.hex}}",
+  "{{colors.terminal_normal_yellow.default.hex}}",
+  "{{colors.terminal_normal_blue.default.hex}}",
+  "{{colors.terminal_normal_magenta.default.hex}}",
+  "{{colors.terminal_normal_cyan.default.hex}}",
+  "{{colors.terminal_normal_white.default.hex}}",
+]
+selection-background = "{{colors.terminal_selection_bg.default.hex}}"
+selection-foreground = "{{colors.terminal_selection_fg.default.hex}}"

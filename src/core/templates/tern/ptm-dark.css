@@ -1,0 +1,32 @@
+:root {
+  color-scheme: dark;
+  --page: {{ colors.surface.dark.hex }};
+  --ink: {{ colors.on_surface.dark.hex }};
+  --t1: var(--ink);
+  --t2: {{ colors.on_surface_variant.dark.hex }};
+  --accent: {{ colors.primary.dark.hex }};
+  --accent-ink: var(--accent);
+  --ok: {{ colors.terminal_normal_green.dark.hex }};
+  --warn: {{ colors.terminal_normal_yellow.dark.hex }};
+  --bad: {{ colors.error.dark.hex }};
+  --tv-bg: {{ colors.terminal_background.dark.hex }};
+  --tv-fg: {{ colors.terminal_foreground.dark.hex }};
+  --tv-cur: {{ colors.terminal_cursor.dark.hex }};
+  --tv-cur-ink: {{ colors.terminal_cursor_text.dark.hex }};
+  --ansi0: {{ colors.terminal_normal_black.dark.hex }};
+  --ansi1: {{ colors.terminal_normal_red.dark.hex }};
+  --ansi2: {{ colors.terminal_normal_green.dark.hex }};
+  --ansi3: {{ colors.terminal_normal_yellow.dark.hex }};
+  --ansi4: {{ colors.terminal_normal_blue.dark.hex }};
+  --ansi5: {{ colors.terminal_normal_magenta.dark.hex }};
+  --ansi6: {{ colors.terminal_normal_cyan.dark.hex }};
+  --ansi7: {{ colors.terminal_normal_white.dark.hex }};
+  --ansi8: {{ colors.terminal_bright_black.dark.hex }};
+  --ansi9: {{ colors.terminal_bright_red.dark.hex }};
+  --ansi10: {{ colors.terminal_bright_green.dark.hex }};
+  --ansi11: {{ colors.terminal_bright_yellow.dark.hex }};
+  --ansi12: {{ colors.terminal_bright_blue.dark.hex }};
+  --ansi13: {{ colors.terminal_bright_magenta.dark.hex }};
+  --ansi14: {{ colors.terminal_bright_cyan.dark.hex }};
+  --ansi15: {{ colors.terminal_bright_white.dark.hex }};
+}

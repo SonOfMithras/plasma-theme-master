@@ -1,4 +1,5 @@
 #include "GlobalThemeManager.h"
+#include "KConfigCompat.h"
 #include <QStandardPaths>
 #include <KConfig>
 #include <KConfigGroup>
@@ -118,7 +119,7 @@ bool GlobalThemeManager::cloneTheme(const QString &srcName, const QString &newNa
                 }
                 group.writeEntry("Name", newName);
             }
-            config.sync();
+            syncKConfig(config);
             Logger::log("Updated metadata.desktop for cloned theme: " + newName, Logger::Info);
         }
     

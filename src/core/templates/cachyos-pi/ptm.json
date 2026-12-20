@@ -1,0 +1,58 @@
+{
+    "name": "PTM",
+    "author": "PTM",
+    "scrim": "#99{{ colors.scrim.dark.hex_stripped }}",
+    "dark": {
+        "window": "{{ colors.surface.dark.hex }}",
+        "sidebar": "{{ colors.surface.dark.hex | darken 3 }}",
+        "surface": "{{ colors.surface_container_low.dark.hex }}",
+        "surfaceHover": "{{ colors.surface_container.dark.hex }}",
+        "surfaceAlt": "{{ colors.surface_container_high.dark.hex }}",
+        "border": "{{ colors.outline_variant.dark.hex }}",
+        "text": "{{ colors.on_surface.dark.hex }}",
+        "textMuted": "{{ colors.on_surface_variant.dark.hex }}",
+        "accent": "{{ colors.primary.dark.hex | set_lightness 80 }}",
+        "accentHover": "{{ colors.primary.dark.hex | set_lightness 86 }}",
+        "accentSoft": "#20{{ colors.primary.dark.hex_stripped }}",
+        "onAccent": "{{ colors.on_primary.dark.hex | set_lightness 15 }}",
+        "arch": "{{ colors.terminal_normal_blue.dark.hex | set_lightness 80 }}",
+        "archSoft": "#20{{ colors.terminal_normal_blue.dark.hex_stripped }}",
+        "danger": "{{ colors.error.dark.hex | set_lightness 80 }}",
+        "dangerSoft": "#20{{ colors.error.dark.hex_stripped }}",
+        "warning": "{{ colors.terminal_normal_yellow.dark.hex | set_lightness 80 }}",
+        "warningSoft": "#20{{ colors.terminal_normal_yellow.dark.hex_stripped }}"
+    },
+    "light": {
+        "window": "{{ colors.surface_container_low.light.hex }}",
+        "sidebar": "{{ colors.surface_container.light.hex }}",
+        "surface": "{{ colors.surface_container_lowest.light.hex }}",
+        "surfaceHover": "{{ colors.surface_container_lowest.light.hex | darken 3 }}",
+        "surfaceAlt": "{{ colors.surface_container_high.light.hex }}",
+        "border": "{{ colors.outline_variant.light.hex }}",
+        "text": "{{ colors.on_surface.light.hex }}",
+        "textMuted": "{{ colors.on_surface_variant.light.hex | darken 5 }}",
+        "accent": "{{ colors.primary.light.hex | set_lightness 30 }}",
+        "accentHover": "{{ colors.primary.light.hex | set_lightness 24 }}",
+        "accentSoft": "#20{{ colors.primary.light.hex_stripped }}",
+        "onAccent": "{{ colors.on_primary.light.hex | set_lightness 97 }}",
+        "arch": "{{ colors.terminal_normal_blue.light.hex | set_lightness 30 }}",
+        "archSoft": "#20{{ colors.terminal_normal_blue.light.hex_stripped }}",
+        "danger": "{{ colors.error.light.hex | set_lightness 35 }}",
+        "dangerSoft": "#20{{ colors.error.light.hex_stripped }}",
+        "warning": "{{ colors.terminal_normal_yellow.light.hex | set_lightness 25 }}",
+        "warningSoft": "#20{{ colors.terminal_normal_yellow.light.hex_stripped }}"
+    },
+    "hero": {
+        "stops": [
+            "{{ colors.primary.dark.hex | desaturate 25 | set_lightness 24 }}",
+            "{{ colors.secondary.dark.hex | desaturate 25 | set_lightness 27 }}",
+            "{{ colors.tertiary.dark.hex | desaturate 25 | set_lightness 24 }}"
+        ],
+        "text": "#ffffff",
+        "sub": "{{ colors.primary.dark.hex | set_lightness 94 }}",
+        "button": "{{ colors.primary.dark.hex | set_lightness 80 }}",
+        "buttonHover": "{{ colors.primary.dark.hex | set_lightness 86 }}",
+        "ink": "{{ colors.on_primary.dark.hex | set_lightness 15 }}",
+        "image": "builtin:cachyos-logo"
+    }
+}

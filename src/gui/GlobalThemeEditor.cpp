@@ -1,4 +1,5 @@
 #include "GlobalThemeEditor.h"
+#include "../core/KConfigCompat.h"
 #include "core/GlobalThemeManager.h"
 #include "core/Logger.h"
 
@@ -256,7 +257,7 @@ void GlobalThemeEditor::saveEasyDefaults() {
     }
     
     if (changed) {
-        config.sync();
+        syncKConfig(config);
         Logger::log("Easy Edit: Updates synced to " + path, Logger::Info);
         QMessageBox::information(this, "Saved", "Theme defaults updated.");
         

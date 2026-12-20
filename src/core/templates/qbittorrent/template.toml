@@ -1,0 +1,24 @@
+[catalog.qbittorrent]
+name = "qBittorrent"
+category = "misc"
+
+[templates.qbittorrent]
+input_path    = "config.json"
+output_path   = "$XDG_DATA_HOME/ptm/qbittorrent/config.json"
+requires_path = "$XDG_CONFIG_HOME/qBittorrent"
+
+[templates.qbittorrent-stylesheet]
+input_path    = "stylesheet.qss"
+output_path   = "$XDG_DATA_HOME/ptm/qbittorrent/stylesheet.qss"
+requires_path = "$XDG_CONFIG_HOME/qBittorrent"
+
+# The Flatpak sandbox can't read the host data directory.
+[templates.qbittorrent-flatpak]
+input_path    = "config.json"
+output_path   = "~/.var/app/org.qbittorrent.qBittorrent/data/ptm/qbittorrent/config.json"
+requires_path = "~/.var/app/org.qbittorrent.qBittorrent"
+
+[templates.qbittorrent-flatpak-stylesheet]
+input_path    = "stylesheet.qss"
+output_path   = "~/.var/app/org.qbittorrent.qBittorrent/data/ptm/qbittorrent/stylesheet.qss"
+requires_path = "~/.var/app/org.qbittorrent.qBittorrent"

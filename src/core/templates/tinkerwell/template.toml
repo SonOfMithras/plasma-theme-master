@@ -1,0 +1,8 @@
+[catalog.tinkerwell]
+name = "Tinkerwell"
+category = "editor"
+
+[templates.tinkerwell]
+input_path_modes = { dark = "tinkerwell-dark.json", light = "tinkerwell-light.json" }
+output_path = "~/.config/tinkerwell/themes/ptm.json"
+requires_path = "$XDG_CONFIG_HOME/Tinkerwell"

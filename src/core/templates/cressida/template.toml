@@ -1,0 +1,10 @@
+[catalog.cressida]
+name = "Cressida"
+category = "chat"
+
+[templates.cressida]
+input_path = "cressida.toml"
+output_path = [
+  "$XDG_CONFIG_HOME/cressida/themes/ptm.toml",
+  "~/.var/app/dev.lysec.Cressida/config/cressida/themes/ptm.toml",
+]

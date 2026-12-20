@@ -1,0 +1,32 @@
+# Flea - PTM
+
+accent = "{{ colors.primary.default.hex }}"
+selection = "{{ colors.secondary.default.hex }}"
+muted = "{{ colors.outline.default.hex }}"
+
+background = "{{ colors.surface.default.hex }}"
+dark_background = "{{ colors.surface_container.default.hex }}"
+darker_background = "{{ colors.surface_container_lowest.default.hex }}"
+lighter_background = "{{ colors.surface_container_high.default.hex }}"
+
+foreground = "{{ colors.on_surface.default.hex }}"
+dark_foreground = "{{ colors.on_surface_variant.default.hex }}"
+light_foreground = "{{ colors.on_surface.default.hex }}"
+bright_foreground = "{{ colors.on_surface.default.hex }}"
+
+# Tag colours
+red = "{{ colors.terminal_normal_red.default.hex }}"
+orange = "{{ colors.tertiary.default.hex }}"
+yellow = "{{ colors.terminal_normal_yellow.default.hex }}"
+green = "{{ colors.terminal_normal_green.default.hex }}"
+cyan = "{{ colors.terminal_normal_cyan.default.hex }}"
+blue = "{{ colors.terminal_normal_blue.default.hex }}"
+magenta = "{{ colors.tertiary.default.hex }}"
+brown = "{{ colors.terminal_normal_yellow.default.hex }}"
+
+bright_red = "{{ colors.terminal_bright_red.default.hex }}"
+bright_yellow = "{{ colors.terminal_bright_yellow.default.hex }}"
+bright_green = "{{ colors.terminal_bright_green.default.hex }}"
+bright_cyan = "{{ colors.terminal_bright_cyan.default.hex }}"
+bright_blue = "{{ colors.terminal_bright_blue.default.hex }}"
+bright_magenta = "{{ colors.tertiary.default.hex }}"

@@ -1,0 +1,7 @@
+[catalog.beer]
+name = "beer"
+category = "terminal"
+
+[templates.rio]
+input_path = "beer.toml"
+output_path = "$XDG_CONFIG_HOME/beer/beer.d/ptm.toml"

@@ -1,238 +1,141 @@
 # Plasma Theme Master
 
-**Version 2.1.0**
+**Version 2.1.5**
 
-Plasma Theme Master is a simple utility that unifies the native and non-native plasma theming tools in a single application, a functional gui with a cli backend supporting it. The daemon runs in the background to perform the scheduled changes in an unobtrusive manner.
+Plasma Theme Master (PTM) unifies KDE Plasma's native and third-party theming tools into a single lightweight Qt6/KF6 GUI, CLI, and background daemon (`~2 MB` RAM).
 
-KDE Plasma recently introduced users to a native Day/Night cycle that automatically switches your desktop theme between Day and Night modes. This application allows you to set custom kvantum themes for day or night mode as well as custom gtk themes for day or night mode so that you can maintain a cohesive aesthetic across your system. It also features a robust Global Theme Editor for customizing and backing up global themes in case you like some parts of a global theme but not others. (example: I want the Breeze Global theme but I would like it to always use the tela icon theme and the breeze dark window decorations, the Global Theme Editor can make those edits seem easy and intuitive).
-
-Over time, Plasma Theme Master has added ways to integrate with other applications to allow for a "one stop shop" for easy theme management, and occasionally to extend day/night cycle functionality to these other applications. These third party tools are amazing, so please support those developers however you can. 
+It extends KDE Plasma's Day/Night cycle across Global Themes, Kvantum, GTK 3/4 & Libadwaita, Flatpak, Klassy window decorations, Material You dynamic palettes, **135+ curated color schemes**, and **135+ external application templates**.
 
 ## Features
 
-- **Automatic Day/Night Switching**: Seamless transition of Global, Kvantum, GTK, Flatpak themes, Klassy Window Decorations, and Material You Color Schemes (with optional temporary override auto-restoration).
-- **Native Night Color Integration**: Automatically reads KDE Plasma's Night Color settings directly via D-Bus for perfectly synchronized Day/Night transitions.
-- **Solar Calculation Fallback**: Acts as a smooth fallback system, automatically calculating sunrise and sunset times based on longitude and latitude if Night Color is inactive.
-- **Independent Day/Night Solar Offsets**: Shift sunrise (Day) and sunset (Night) transitions earlier or later independently via GUI sliders or CLI (supporting negative offsets to trigger modes earlier than solar transitions).
-- **Klassy Integration**: Apply window decoration presets (Day/Night) automatically.
-- **Material You Integration**: Automatically generate and apply Material You based color schemes on theme switch using `kde-material-you-colors`.
-- **Global Theme Editor**: Customize theme components (Plasma Style, Window Decorations, Icons, etc.) with ease.
-- **Backup & Restore**: Automatically backs up theme defaults and allows one-click restoration.
-- **Universal Theme Sync (70+ Apps & Community Catalog)**: Syncs Plasma and palette colors to external applications via an advanced Material Design 3 / Matugen-style template engine. Supports over 70+ applications categorized across Terminals (Kitty, Konsole, Alacritty, Foot, Ghostty, Wezterm), Editors (VS Code, Antigravity IDE, Cursor, Windsurf, Neovim/LazyVim, Zed, Helix, Micro), Browsers (Firefox, Zen Browser, Brave), Chat (Discord, BetterDiscord, Vencord, Vesktop, Telegram), System & Tools (Btop, Starship, Oh-My-Posh, Fastfetch, Pywalfox, SpeedCrunch, Tauon, Fzf, Bat, Obsidian), and Gaming (Steam/Millennium).
-- **Native VS Code & Antigravity Theme Extension**: Automatically installs and registers a first-class native VS Code theme extension ("Plasma Theme Master" / "Plasma Theme Master Light") with `_watch: true` for live hot-reloading without touching or corrupting user `workbench.colorCustomizations`. Supports VS Code, Antigravity IDE, VSCodium, Code-OSS, Cursor, and Windsurf.
-- **Palette Catalog & Color Schemes Browser**: Browse and activate official and community color palettes (Catppuccin, Nord, Dracula, Tokyo Night, Gruvbox, Breeze, Noctalia, etc.) with live preview swatches, syncing directly to Plasma, KColorScheme, accent colors, and universal application templates.
-- **Accurate Terminal Background Parity**: Terminal emulators like Kitty use the true UI window background rather than ANSI Black, maintaining perfect contrast and aesthetic parity with desktop windows.
-- **Complete Template Cleanup & Restore**: Standalone `plasma-theme-master clean-templates` and `clean-templates.sh` script to cleanly purge generated template files, remove native extensions, strip injected includes, and restore original configuration backups.
-- **Theme Sync**: Keeps Kvantum, GTK, Klassy, and Flatpak themes in sync with your Global Theme.
-- **Daemon Mode**: Runs efficiently in the background to monitor time changes and swap to the correct themes. Lightweight and resource efficient.
-  - Daemon: ~2MB Memory Usage
-  - GUI App: ~50MB Memory Usage
-- **Logging**: Centralized, log file with GUI viewer.
+- **Synchronized Day/Night Switching**: Reads KDE Plasma's Night Color state via D-Bus (with a built-in latitude/longitude solar calculator fallback and independent sunrise/sunset minute offsets) to switch Global, Kvantum, GTK, Flatpak, Klassy, and color palettes automatically.
+- **Color Schemes Catalog**: Browse and apply **135 bundled dark/light palettes** (10 official + 125 community palettes, plus custom user JSON palettes) with live preview swatches, native `ptm.colors` KDE ColorScheme generation, accent sync, and day/night Preview Sync Lock.
+- **App Templates (135+ Applications)**: Material Design 3 / Matugen-compatible template engine with asynchronous hook execution and live reload across terminals, editors, browsers, chat clients, launchers, and media/gaming apps.
+- **Native VS Code & Antigravity Extension**: Deploys an unpacked native theme extension (`Plasma Theme Master` / `Plasma Theme Master Light`) with `_watch: true` hot-reload and automatic `Preferred Dark` / `Preferred Light` theme configuration across VS Code, Antigravity IDE, VSCodium, Code-OSS, Cursor, and Windsurf—without polluting `workbench.colorCustomizations`.
+- **Global Theme Editor**: Mix and match components of any Global Theme (Plasma Style, Window Decorations, Icons, Colors, Cursors) with automatic backups and one-click restore.
+- **Material You Integration**: Optional wallpaper-driven palette generation via `kde-material-you-colors`.
+- **Clean Reset Tooling**: `plasma-theme-master clean-templates` purges generated theme files, removes unpacked editor extensions, strips injected includes, and restores `.ptm.bak` backups.
 
 ## Screenshots
 
 | Dashboard | Global Theme Editor |
 | :---: | :---: |
 | ![Dashboard](screenshots/dashboard-tab.png) | ![Global Theme Editor](screenshots/global-theme-editor-tab.png) |
-| **Material You Settings** | **Universal Theme Sync** |
-| ![Material You Editor](screenshots/material-you-tab.png) | ![Universal Theme Sync](screenshots/universal-sync-tab.png) |
+| **Material You** | **App Templates** |
+| ![Material You](screenshots/material-you-tab.png) | ![App Templates](screenshots/universal-sync-tab.png) |
 
 ## Installation
 
 ### Prerequisites
-- KDE Plasma 6.5+
-- Qt 6
-- CMake
-- KConfig, KCoreAddons
-- pipx (required for installing Material You dependencies)
-- Flatpak (optional, for Flatpak support)
-- Klassy Window Decoration (optional, for window decoration preset switching)
-- Libadwaita-without-adwaita (optional; installing `libadwaita-without-adwaita` from the AUR on Arch Linux for alternate GTK4/Libadwaita application theming support)
+- KDE Plasma 6.5+, Qt 6 (`Core`, `Widgets`, `DBus`), KF6 (`Config`, `CoreAddons`, `ColorScheme`), CMake, Extra CMake Modules
+- *Optional*: Kvantum, Klassy, Flatpak, `pipx` (for `kde-material-you-colors`), `jq` / `python3` (used by several app template hooks)
 
 ### Arch Linux (AUR)
-
-If you are on Arch Linux, you can install the package directly from the AUR using an AUR helper:
 ```bash
 yay -S plasma-theme-master
 ```
 
-### Easy Install Script:
+### Install Script (Arch & Debian/Ubuntu)
+```bash
+git clone https://github.com/SonOfMithras/plasma-theme-master.git
+cd plasma-theme-master
+./install.sh
+```
+Checks dependencies, builds and installs to `/usr`, and enables the `plasma-theme-master.service` user daemon.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/SonOfMithras/plasma-theme-master.git
-   cd plasma-theme-master
-   ```
+If building manually on Debian/Ubuntu, install build dependencies first:
+```bash
+sudo apt update
+sudo apt install build-essential cmake extra-cmake-modules qt6-base-dev \
+  libkf6config-dev libkf6coreaddons-dev libkf6colorscheme-dev pipx
+```
 
-2. Run the installation script:
-   ```bash
-   ./install.sh
-   ```
-   This script will check for missing dependencies on Ubuntu and Arch based systems, then request the users permission to install the dependencies and build the application, by default it will install it to `/usr/bin`, and register a systemd user service.
-
-### NixOS Support (Experimental)
-
-A `flake.nix` is provided for experimental support on NixOS. You can try it with:
+### NixOS / Home Manager (Flake)
+Run directly:
 ```bash
 nix run github:SonOfMithras/plasma-theme-master
 ```
-> [!WARNING]
-> NixOS support is currently **incomplete and experimental**. It is not yet recommended for daily use as some paths or integrations (like systemd user services) might behave differently than expected.
+Or import `nixosModules.default` (`programs.plasma-theme-master.enable = true;`) or `homeManagerModules.default` (`services.plasma-theme-master.enable = true;`) from `flake.nix` to install the package and configure the `plasma-theme-master` systemd user service automatically.
 
 ## Usage
 
 ### GUI
-Launch the application from your application menu or terminal:
-```bash
-plasma-theme-master
-```
-- **Dashboard**: View system status, sun times, set Klassy presets, enable Material You overrides, and manually override themes.
-- **Global Theme Editor**: Select a global theme, edit its components, and save changes.
-- **Flatpak Settings**: Manage Flatpak theme integration (Help -> Flatpak Settings...).
-- **Material You Colors**: Install, upgrade, and toggle autostart for the Material You generator (Help -> Material You Colors).
-- **Check for Updates**: Check for new releases directly from the Help -> About dialog.
-- **Logs**: View application logs for debugging.
+Launch `plasma-theme-master` from your application launcher or terminal:
+- **Dashboard**: View active themes and solar schedule, configure Day/Night targets and offsets, or trigger temporary manual overrides.
+- **Global Theme Editor**: Customize and clone Global Theme components or restore original defaults.
+- **App Templates**: Filter and toggle 135+ bundled and custom application templates by category.
+- **Color Schemes**: Preview and apply official, community, or custom palettes to Plasma and enabled apps.
+- **Material You**: Configure chroma, tone, and scheme variant for `kde-material-you-colors`.
+- **Logs**: Inspect daemon and hook execution logs (`Help` menu also manages Flatpak permissions, daemon status, and config reset).
 
-### CLI Commands
-The application provides a comprehensive Command Line Interface (CLI) for scripting and advanced usage.
+### CLI Reference
+
+```bash
+plasma-theme-master <command> [args]
+```
 
 | Command | Description |
 |---|---|
-| `status` | Show current solar times, mode, active themes, and configured day/night offsets. |
-| `day` | Force switch to Day mode (respects temporary override auto-recovery). |
-| `night` | Force switch to Night mode (respects temporary override auto-recovery). |
-| `set-offset-day <minutes>` | Set daytime offset in minutes (sunrise shift, supporting negative values). |
-| `set-offset-night <minutes>` | Set nighttime offset in minutes (sunset shift, supporting negative values). |
-| `set-reenable-auto <bool>` | Toggle auto-restoration of auto mode at the next scheduled cycle change. |
-| `set-global-day <theme>` | Set the Global Theme for Day mode. |
-| `set-global-night <theme>` | Set the Global Theme for Night mode. |
-| `set-kvantum-day <theme>` | Set the Kvantum Theme for Day mode. |
-| `set-kvantum-night <theme>` | Set the Kvantum Theme for Night mode. |
-| `set-gtk-day <theme>` | Set the GTK Theme for Day mode. |
-| `set-gtk-night <theme>` | Set the GTK Theme for Night mode. |
-| `set-flatpak <theme>` | Instantly set the Flatpak GTK theme. |
-| `set-flatpak-day <theme>` | Set the Flatpak theme for Day mode. |
-| `set-flatpak-night <theme>` | Set the Flatpak theme for Night mode. |
-| `set-flatpak-follow <bool>` | Toggle Flatpak syncing with GTK theme. |
-| `flatpak-status` | detailed status of Flatpak integration. |
-| `flatpak-setup` | Setup Flatpak permissions. |
-| `clone-global <src> <dest>` | Clone a Global Theme to a new name. |
-| `sync-universal` | Sync enabled universal apps immediately. |
-| `sync-enable <app>` | Enable universal sync for an app (backups created). |
-| `sync-disable <app>` | Disable universal sync for an app. |
-| `sync-list` | List universal sync apps and their status. |
-| `sync-restore <app>` | Restore an app configuration from backup. |
-| `clean-templates` | Purge all generated templates, remove theme extensions, and restore original configs. |
-| `log [-n lines] [--errors]` | View application logs. |
-| `daemon` | Run the background daemon (handled by systemd usually). |
-| `uninstall` | Remove the application and service. |
+| `status` | Show active themes, Night Color / solar schedule, offsets, and Flatpak status. |
+| `day` / `night` | Switch immediately to Day or Night mode (`set-static-light` / `set-static-dark`). |
+| `set-auto <true\|false>` | Enable or disable automatic solar/Night Color switching. |
+| `set-reenable-auto <true\|false>` | Auto-resume automatic mode at the next scheduled transition after a manual override. |
+| `set-offset-day <min>` / `set-offset-night <min>` | Shift sunrise or sunset transition in minutes (negative values trigger earlier). |
+| `set-global-light <theme>` / `set-global-dark <theme>` | Set preferred Global Theme for Day or Night mode. |
+| `set-kvantum <theme>` | Apply a Kvantum theme immediately (`set-kvantum-day` / `set-kvantum-night` for defaults). |
+| `set-gtk <theme>` | Apply a GTK theme immediately (`set-gtk-day` / `set-gtk-night` for defaults). |
+| `set-flatpak <theme>` | Apply a Flatpak GTK theme (`set-flatpak-day`, `set-flatpak-night`, `set-flatpak-follow <bool>`). |
+| `flatpak-status` / `flatpak-setup` | Check or grant Flatpak theme filesystem overrides. |
+| `clone-global <src> <dest>` | Clone a Global Theme into `~/.local/share/plasma/look-and-feel/`. |
+| `palette-list` | List all bundled and user color palettes. |
+| `palette-apply <name> [current\|night\|day]` | Apply a color palette and sync enabled app templates. |
+| `sync-list` | List all app templates and their enabled/disabled state. |
+| `sync-enable <app>` / `sync-disable <app>` | Enable or disable template sync for an application. |
+| `sync-universal` (or `sync-now`) | Render and apply all enabled app templates immediately. |
+| `sync-restore <app>` | Restore an application's backed-up configuration. |
+| `clean-templates` | Purge all generated template outputs/extensions and restore `.ptm.bak` backups. |
+| `log [-n <lines>] [--errors]` | View recent application logs. |
+| `daemon` | Run the background daemon (normally managed by `systemd --user`). |
+| `uninstall` | Run the uninstallation script. |
 
-### Universal Theme Sync & Community Catalog
-Plasma Theme Master injects Plasma and palette colors into 70+ applications using a fast Material Design 3 / Matugen-style template engine. Each application has a standalone template (`template.toml` or `.tpl`) and is managed via the **Universal Theming** GUI tab or `~/.config/plasma-theme-master/config.toml`.
+## App Templates & Custom Manifests
 
-**Supported Application Categories**:
-- **Terminals**: Kitty, Konsole, Alacritty, Foot, Ghostty, Wezterm, Rio
-- **Editors**: VS Code, Antigravity IDE, Cursor, Windsurf, Neovim/LazyVim, Zed, Helix, Micro
-- **Browsers**: Firefox, Zen Browser, Brave, Ungoogled Chromium, Qutebrowser
-- **Chat & Social**: Discord, BetterDiscord, Vencord, Vesktop, Telegram, Mailspring, Halloy, Senpai, Nchat
-- **System & Tools**: Btop, Starship, Oh-My-Posh, Fastfetch, Pywalfox, SpeedCrunch, Tauon, Fzf, Micro, Bat, Obsidian, Yazi, Superfile, Zathura, Zellij, Tmux, Fuzzel, Rofi, Walker
-- **Gaming & Media**: Steam (Millennium Material-Theme), Heroic Launcher, Prism Launcher, Feishin, Supersonic, YTM Player, Blender, GIMP, Inkscape, OBS Studio
+Templates live in `/usr/share/plasma-theme-master/templates/<id>/template.toml` (bundled) and `~/.local/share/plasma-theme-master/templates/<id>/template.toml` (user custom). Enabled state is stored in `~/.config/plasma-theme-master/config.toml`.
 
-**Setup**:
-1. Enable sync for an app (writes to `config.toml`):
-   ```bash
-   plasma-theme-master sync-enable vscode
-   ```
-2. Run sync:
-   ```bash
-   plasma-theme-master sync-universal
-   ```
-   Or click **Sync Now** in the Universal Theme tab.
-
-**VS Code, Antigravity, Cursor & Windsurf Native Themes**:
-Unlike legacy tools that pollute your `settings.json` with temporary `workbench.colorCustomizations`, Plasma Theme Master scaffolds and installs a real native theme extension (`Plasma Theme Master` / `Plasma Theme Master Light`) directly into your editors (`~/.vscode/extensions`, `~/.antigravity-ide/extensions`, `~/.vscode-oss/extensions`, `~/.cursor/extensions`, and `~/.windsurf/extensions`). Theme updates reload instantly via `_watch: true` without restarting the editor or conflicting with your personal workbench overrides.
-
-**Template Cleanup & System Reset**:
-To completely purge all generated theme files, remove installed editor extensions, strip injected include lines from configuration files, and restore all original `.bak` files:
-```bash
-plasma-theme-master clean-templates
-# or run the standalone script directly:
-clean-templates.sh
-```
-
-**Custom Templates**: Add your own app to `config.toml`:
+### Creating a Custom Template
+Create `~/.local/share/plasma-theme-master/templates/myapp/template.toml`:
 ```toml
+[catalog.myapp]
+name = "My App"
+category = "misc" # terminal | editor | browser | chat | launcher | system | audio | gaming | ai | misc
+
 [templates.myapp]
-enabled = true
-input_path = '~/.config/plasma-theme-master/templates/myapp.tpl'
-output_path = '~/.config/myapp/colors.conf'
-palette = 'current'
-post_hook = 'myapp --reload'
+input_path = "myapp.conf"
+output_path = "$XDG_CONFIG_HOME/myapp/themes/ptm.conf"
+post_hook = "myapp --reload"
 ```
+Place `myapp.conf` in the same folder using Matugen/MD3 tokens (e.g. `{{ colors.surface.default.hex }}`, `{{ colors.primary.default.hex }}`), then enable it in the **App Templates** tab or with `plasma-theme-master sync-enable myapp`.
 
-**Troubleshooting**:
-- **VS Code / Antigravity**: Plasma Theme Master activates its native theme extension automatically. Backups of your previous `settings.json` are stored as `settings.json.ptm.bak`.
-- **Firefox/Zen Browser**: Requires `toolkit.legacyUserProfileCustomizations.stylesheets` set to `true` in `about:config` for CSS themes to be loaded. Additionally, please note that browser restarts are required for color scheme changes to take full effect.
-- **Neovim / LazyVim**: The template automatically manages `lua/plugins/ptm.lua` and exports a complete color scheme to `colors/ptm.lua`, dynamically respecting `vim.o.background = 'dark'` or `'light'`.
-- **BetterDiscord/Vencord/Vesktop**: Enable the "PlasmaMaster" theme under client theme settings.
-- **Obsidian**: Enable the "Plasma Master" snippet in Appearance settings.
-- **Millennium (Steam)**: Overwrites `blue.css` to inject dynamic accent colors. Requires the Steam client modding framework [Millennium](https://steambrew.app/) and [Material-Theme](https://steambrew.app/theme?id=ipYjqODds05KMcvh7QJn) installed. In Steam's Material-Theme settings, the **Color** scheme must be set to **"Blue"**. Note: Live reloads are not automatically triggered by Steam, so a manual theme toggle or client refresh is required in Steam settings after synchronization to apply color changes.
+### App-Specific Notes
+- **Firefox / Zen Browser**: Set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true` in `about:config`; browser restart is required for `userChrome.css` changes.
+- **Discord Clients (Vencord / Vesktop / BetterDiscord / Equicord)**: Generates `ptm-material.theme.css`, `ptm-midnight.theme.css`, and `ptm-system24.theme.css` in each detected client's `themes/` folder—enable your preferred variant once in client settings.
+- **Steam (Millennium)**: Requires [Millennium](https://steambrew.app/) with [Material-Theme](https://steambrew.app/theme?id=ipYjqODds05KMcvh7QJn) set to the **Matugen** color option.
+- **Hermes Agent**: Select the generated skin once via `hermes config set display.skin ptm`.
+- **Konsole**: Running Konsole windows reload profile updates on new tabs/restarts; Kitty live-reloads active sessions immediately.
+- **Solar Fallback Location**: Ensure Latitude and Longitude are configured in KDE System Settings (`Night Light` / `Day-Night Cycle`) if relying on solar fallback calculations.
+- **Systemd Service**: Manage manually if needed with `systemctl --user status plasma-theme-master.service`.
 
-## Tips & Tricks
+## Credits & Accreditations
 
-- **Location Settings**: The application automatically retrieves your Latitude and Longitude from KDE Plasma's System Settings ("Day-Night Cycle" settings). You **must** have your location manually configured (longitude and latitude) in Plasma for the solar calculation to be accurate.
-- **Backup Reset**: If you mess up a theme in the Editor, use the "Restore Original Defaults" button to revert to the state before you first edited it.
-- **Service Control**: The background service is managed by systemd. You can control it manually if needed:
-  ```bash
-  systemctl --user status plasma-theme-master
-  systemctl --user restart plasma-theme-master
-  ```
-- **Config Reset**: If the app misbehaves, you can reset all settings via `Help > Clear Config` in the GUI.
+**Author**: Ammar Al-Riyamy ([SonOfMithras](https://github.com/SonOfMithras))
 
-## Troubleshooting Build Issues
-
-### Known Issues/Limitations
-
-#### Universal Theme Sync
-- Some CSS themes will only partially update automatically, Apply target on the Dashboard, and Sync target on the Universal Theme Sync tab will force the sync. Workshopping potential solutions.
-- Konsole needs to be restarted to reflect the change in colors. Kitty works fine without a restart.
-
-#### Material You Colors
-- If generating colors immediately after clicking "Apply Target" while the daemon is actively running through a sync process, you might experience a slight delay before the material you script finishes updating the global scheme colors. The system will generally sort itself out within 2 seconds.
-
-### Build Issues
-
-If you encounter errors during the build process on Debian/Ubuntu-based systems (e.g., `CMake Error`, `missing header` files), you may be missing dependencies.
-
-1. Install the required packages:
-   ```bash
-   sudo apt update
-   sudo apt install build-essential cmake extra-cmake-modules qt6-base-dev qt6-declarative-dev libkf6config-dev libkf6coreaddons-dev libkf6colorscheme-dev pipx
-   ```
-
-2. Retry the installation script:
-   ```bash
-   ./install.sh
-   ```
-
-## Credits
-
-**Author**: Ammar Al-Riyamy (SonOfMithras)
-**GitHub**: [https://github.com/SonOfMithras](https://github.com/SonOfMithras)
-
-## Accreditations
-
-This project integrates with or was inspired by the following awesome projects:
-- **BetterDiscord**: [https://betterdiscord.app/](https://betterdiscord.app/)
-- **Vencord**: [https://vencord.dev/](https://vencord.dev/)
-- **Koi** (KDE Day/Night Cycle concept inspiration): [https://github.com/baduhai/Koi](https://github.com/baduhai/Koi)
-- **Matugen** (Material You Colors inspiration): [https://github.com/InioX/matugen](https://github.com/InioX/matugen)
-- **Kvantum**: [https://github.com/tsujan/Kvantum/tree/master/Kvantum](https://github.com/tsujan/Kvantum/tree/master/Kvantum)
-- **kde-material-you-colors**: [https://github.com/luisbocanegra/kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors)
-- **Klassy**: [https://github.com/paulmcauley/klassy](https://github.com/paulmcauley/klassy)
-- **Caelestia-dots**: [https://github.com/caelestia-dots/caelestia](https://github.com/caelestia-dots/caelestia)
-- **ML4W Dotfiles**: [https://github.com/mylinuxforwork/dotfiles](https://github.com/mylinuxforwork/dotfiles)
-- **Noctalia Community templates**: [https://github.com/noctalia-dev/community-templates](https://github.com/noctalia-dev/community-templates)
+Inspired by or integrating with:
+- [Noctalia Community Templates](https://github.com/noctalia-dev/community-templates) & [Noctalia Community Palettes](https://github.com/noctalia-dev/community-palettes)
+- [Matugen](https://github.com/InioX/matugen) & [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors)
+- [Kvantum](https://github.com/tsujan/Kvantum/tree/master/Kvantum) & [Klassy](https://github.com/paulmcauley/klassy)
+- [Koi](https://github.com/baduhai/Koi), [Caelestia-dots](https://github.com/caelestia-dots/caelestia), & [ML4W Dotfiles](https://github.com/mylinuxforwork/dotfiles)
+- [Vencord](https://vencord.dev/) & [BetterDiscord](https://betterdiscord.app/)
 
 ## License
+
 MIT License

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="ptm" name="PTM" version="1.0">
+  <author>crian</author>
+  <description>PTM light palette</description>
+
+  <metadata>
+    <property name="variant">light</property>
+    <property name="dark-variant">ptm-dark</property>
+    <property name="accent_bg_color">{{ colors.primary.light.hex }}</property>
+    <property name="accent_fg_color">{{ colors.on_primary.light.hex }}</property>
+    <property name="accent_color">{{ colors.primary.light.hex }}</property>
+    <property name="window_bg_color">{{ colors.surface.light.hex }}</property>
+    <property name="window_fg_color">{{ colors.on_surface.light.hex }}</property>
+    <property name="sidebar_bg_color">{{ colors.surface_container_low.light.hex }}</property>
+    <property name="sidebar_fg_color">{{ colors.on_surface_variant.light.hex }}</property>
+    <property name="headerbar_bg_color">{{ colors.surface_container.light.hex }}</property>
+    <property name="headerbar_fg_color">{{ colors.on_surface.light.hex }}</property>
+    <property name="popover_bg_color">{{ colors.surface_container_high.light.hex }}</property>
+    <property name="popover_fg_color">{{ colors.on_surface.light.hex }}</property>
+  </metadata>
+
+  <!-- Named Colors -->
+  <color name="bg"                        value="{{ colors.surface.light.hex }}"/>
+  <color name="bg_alt"                    value="{{ colors.surface_container_low.light.hex }}"/>
+  <color name="bg_high"                   value="{{ colors.surface_container_high.light.hex }}"/>
+  <color name="bg_highest"                value="{{ colors.surface_container_highest.light.hex }}"/>
+  <color name="bg_dim"                    value="{{ colors.surface_dim.light.hex }}"/>
+  <color name="bg_variant"                value="{{ colors.surface_variant.light.hex }}"/>
+  <color name="fg"                        value="{{ colors.on_surface.light.hex }}"/>
+  <color name="fg_muted"                  value="{{ colors.on_surface_variant.light.hex }}"/>
+  <color name="outline"                   value="{{ colors.outline.light.hex }}"/>
+  <color name="outline_var"               value="{{ colors.outline_variant.light.hex }}"/>
+  <color name="primary"                   value="{{ colors.primary.light.hex }}"/>
+  <color name="on_primary"                value="{{ colors.on_primary.light.hex }}"/>
+  <color name="primary_container"         value="{{ colors.primary_container.light.hex }}"/>
+  <color name="on_primary_container"      value="{{ colors.on_primary_container.light.hex }}"/>
+  <color name="secondary"                 value="{{ colors.secondary.light.hex }}"/>
+  <color name="secondary_container"       value="{{ colors.secondary_container.light.hex }}"/>
+  <color name="on_secondary_container"    value="{{ colors.on_secondary_container.light.hex }}"/>
+  <color name="tertiary"                  value="{{ colors.tertiary.light.hex }}"/>
+  <color name="tertiary_container"        value="{{ colors.tertiary_container.light.hex }}"/>
+  <color name="on_tertiary_container"     value="{{ colors.on_tertiary_container.light.hex }}"/>
+  <color name="error"                     value="{{ colors.error.light.hex }}"/>
+  <color name="error_container"           value="{{ colors.error_container.light.hex }}"/>
+  <color name="on_error_container"        value="{{ colors.on_error_container.light.hex }}"/>
+
+  <!-- Global Styles -->
+  <style name="background-pattern"         background="bg_dim"/>
+  <style name="bracket-match"              background="bg_high" foreground="fg" bold="true"/>
+  <style name="bracket-mismatch"           background="error_container" foreground="on_error_container" bold="true"/>
+  <style name="current-line"               background="bg_alt"/>
+  <style name="current-line-number"        background="bg_alt" foreground="fg_muted" bold="false"/>
+  <style name="cursor"                     foreground="primary"/>
+  <style name="draw-spaces"                foreground="outline_var"/>
+  <style name="line-numbers"               background="bg" foreground="fg_muted"/>
+  <style name="map-overlay"                background="bg_highest"/>
+  <style name="misspelled-match"           underline="error"/>
+  <style name="right-margin"               background="outline_var" foreground="outline_var"/>
+  <style name="search-match"               background="tertiary_container" foreground="on_tertiary_container"/>
+  <style name="search-shadow"              background="bg_highest"/>
+  <style name="selection"                  background="primary_container" foreground="on_primary_container"/>
+  <style name="snippet-focus"              background="secondary_container" foreground="on_secondary_container"/>
+  <style name="text"                       background="bg" foreground="fg"/>
+
+  <!-- Defaults -->
+  <style name="def:base-n-integer"         foreground="secondary"/>
+  <style name="def:boolean"                foreground="secondary"/>
+  <style name="def:comment"                foreground="fg_muted" italic="true"/>
+  <style name="def:constant"               foreground="secondary"/>
+  <style name="def:decimal"                foreground="secondary"/>
+  <style name="def:deletion"               strikethrough="true"/>
+  <style name="def:doc-comment"            foreground="outline" italic="true"/>
+  <style name="def:doc-comment-element"    foreground="outline"/>
+  <style name="def:emphasis"               italic="true"/>
+  <style name="def:error"                  underline="error"/>
+  <style name="def:floating-point"         foreground="secondary"/>
+  <style name="def:function"               foreground="secondary"/>
+  <style name="def:heading"                foreground="primary" bold="true"/>
+  <style name="def:identifier"             foreground="fg"/>
+  <style name="def:inline-code"            foreground="tertiary"/>
+  <style name="def:insertion"              underline="single"/>
+  <style name="def:keyword"                foreground="primary" bold="true"/>
+  <style name="def:link-destination"       foreground="primary" underline="single" italic="true"/>
+  <style name="def:link-symbol"            foreground="primary" bold="true"/>
+  <style name="def:link-text"              foreground="primary" bold="true"/>
+  <style name="def:list-marker"            foreground="tertiary" bold="true"/>
+  <style name="def:net-address"            foreground="primary" underline="single"/>
+  <style name="def:note"                   background="primary_container" foreground="on_primary_container" bold="true"/>
+  <style name="def:number"                 foreground="secondary"/>
+  <style name="def:preformatted-section"   foreground="tertiary"/>
+  <style name="def:preprocessor"           foreground="secondary"/>
+  <style name="def:shebang"                foreground="fg_muted" bold="true"/>
+  <style name="def:special-char"           foreground="tertiary"/>
+  <style name="def:special-constant"       foreground="secondary" bold="true"/>
+  <style name="def:statement"              foreground="primary" bold="true"/>
+  <style name="def:string"                 foreground="tertiary"/>
+  <style name="def:strong-emphasis"        bold="true"/>
+  <style name="def:thematic-break"         foreground="outline" bold="true"/>
+  <style name="def:type"                   foreground="tertiary" bold="true"/>
+  <style name="def:underlined"             underline="single"/>
+  <style name="def:warning"                underline="error" underline-color="tertiary"/>
+
+  <!-- C# -->
+  <style name="c-sharp:format"             foreground="tertiary"/>
+  <style name="c-sharp:preprocessor"       foreground="outline"/>
+
+  <!-- C -->
+  <style name="c:printf"                   foreground="secondary"/>
+  <style name="c:signal-name"              foreground="error"/>
+  <style name="c:storage-class"            foreground="tertiary" bold="true"/>
+  <style name="c:type-keyword"             foreground="tertiary" bold="true"/>
+
+  <!-- CSS -->
+  <style name="css:id-selector"            foreground="primary" bold="true"/>
+  <style name="css:property-name"          foreground="secondary"/>
+  <style name="css:pseudo-selector"        foreground="primary" bold="true"/>
+  <style name="css:selector-symbol"        foreground="secondary" bold="true"/>
+  <style name="css:type-selector"          foreground="primary" bold="true"/>
+  <style name="css:vendor-specific"        foreground="outline"/>
+
+  <!-- JavaScript -->
+  <style name="js:built-in-constructor"     foreground="secondary"/>
+  <style name="js:built-in-function"        foreground="secondary"/>
+  <style name="js:built-in-method"          foreground="secondary"/>
+  <style name="js:keyword"                  foreground="primary" bold="true"/>
+  <style name="js:string"                   foreground="tertiary"/>
+  <style name="js:template-literal"         foreground="tertiary"/>
+
+  <!-- Diff -->
+  <style name="diff:added-line"            foreground="tertiary"/>
+  <style name="diff:changed-line"          foreground="secondary"/>
+  <style name="diff:diff-file"             foreground="primary"/>
+  <style name="diff:location"              foreground="outline"/>
+  <style name="diff:removed-line"          foreground="error"/>
+
+  <!-- Go -->
+  <style name="go:printf"                  foreground="secondary"/>
+
+  <!-- LaTeX -->
+  <style name="latex:command"              foreground="primary" bold="true"/>
+  <style name="latex:display-math"         foreground="tertiary"/>
+  <style name="latex:include"              foreground="secondary"/>
+  <style name="latex:special-char"         foreground="secondary"/>
+
+  <!-- Python -->
+  <style name="python:builtin-function"    foreground="secondary"/>
+  <style name="python:class-name"          foreground="tertiary" bold="true"/>
+  <style name="python:module-handler"      foreground="error"/>
+
+  <!-- Rust -->
+  <style name="rust:attribute"             foreground="secondary"/>
+  <style name="rust:lifetime"              foreground="secondary" italic="true"/>
+  <style name="rust:macro"                 foreground="secondary"/>
+
+  <!-- Vala -->
+  <style name="vala:attributes"            foreground="fg"/>
+
+  <!-- XML -->
+  <style name="xml:attribute-name"         foreground="secondary"/>
+  <style name="xml:attribute-value"        foreground="tertiary"/>
+  <style name="xml:comment"                foreground="fg_muted" italic="true"/>
+  <style name="xml:element-name"           foreground="primary"/>
+  <style name="xml:namespace"              foreground="outline"/>
+  <style name="xml:processing-instruction" foreground="outline" bold="true"/>
+
+  <!-- Gutter -->
+  <style name="gutter:added-line"          foreground="tertiary"/>
+  <style name="gutter:changed-line"        foreground="secondary"/>
+  <style name="gutter:removed-line"        foreground="error"/>
+
+  <!-- gtk-doc -->
+  <style name="gtk-doc:constant"           bold="true"/>
+  <style name="gtk-doc:function"           bold="true"/>
+  <style name="gtk-doc:function-name"      bold="true"/>
+  <style name="gtk-doc:parameter"          bold="true"/>
+  <style name="gtk-doc:property-name"      bold="true"/>
+  <style name="gtk-doc:return"             bold="true"/>
+  <style name="gtk-doc:signal-name"        bold="true"/>
+  <style name="gtk-doc:since"              bold="true"/>
+  <style name="gtk-doc:type"               bold="true"/>
+
+  <!-- Bookmarks -->
+  <style name="bookmark"                   background="secondary_container" foreground="on_secondary_container"/>
+  <style name="secondary-cursor"           foreground="secondary"/>
+  <style name="line-numbers-border"        foreground="outline_var"/>
+
+  <!-- Changelog -->
+  <style name="changelog:bullet"           foreground="secondary" bold="true"/>
+  <style name="changelog:date"             foreground="outline"/>
+  <style name="changelog:email"            foreground="primary" underline="single"/>
+  <style name="changelog:file"             foreground="primary"/>
+  <style name="changelog:release"          foreground="primary" bold="true"/>
+
+  <!-- C extras -->
+  <style name="c:boolean"                  foreground="secondary"/>
+  <style name="c:comment"                  foreground="fg_muted" italic="true"/>
+  <style name="c:common-defines"           foreground="secondary"/>
+  <style name="c:enum-name"                foreground="secondary"/>
+  <style name="c:included-file"            foreground="tertiary"/>
+  <style name="c:keyword"                  foreground="primary" bold="true"/>
+  <style name="c:macro-name"               foreground="outline"/>
+  <style name="c:preprocessor"             foreground="secondary"/>
+  <style name="c:string"                   foreground="tertiary"/>
+  <style name="c:type"                     foreground="tertiary" bold="true"/>
+
+  <!-- Defaults extras -->
+  <style name="def:builtin"                foreground="secondary"/>
+  <style name="def:character"              foreground="tertiary"/>
+  <style name="def:complex"                foreground="secondary"/>
+  <style name="def:heading0"               foreground="primary" bold="true"/>
+  <style name="def:heading1"               foreground="primary" bold="true"/>
+  <style name="def:heading2"               foreground="primary" bold="true"/>
+  <style name="def:heading3"               foreground="primary" bold="true"/>
+  <style name="def:heading4"               foreground="primary" bold="true"/>
+  <style name="def:heading5"               foreground="primary" bold="true"/>
+  <style name="def:heading6"               foreground="primary" bold="true"/>
+  <style name="def:operator"               foreground="secondary"/>
+  <style name="def:variable"               foreground="fg"/>
+
+  <!-- Diff extras -->
+  <style name="diff:ignore"                foreground="outline"/>
+  <style name="diff:special-case"          foreground="fg_muted"/>
+
+  <!-- DocBook -->
+  <style name="docbook-element"            foreground="primary" bold="true"/>
+  <style name="docbook:formatting-elements" foreground="secondary"/>
+  <style name="docbook:gui-elements"       foreground="tertiary"/>
+  <style name="docbook:header-elements"    foreground="primary" bold="true"/>
+  <style name="docbook:structural-elements" foreground="secondary"/>
+
+  <style name="gtk-doc:deprecated"         bold="true"/>
+
+  <!-- JSON -->
+  <style name="json:keyname"               foreground="primary"/>
+
+  <!-- LaTeX extras -->
+  <style name="latex:common-commands"      foreground="secondary"/>
+  <style name="latex:inline-math"          foreground="tertiary"/>
+  <style name="latex:math-bound"           foreground="outline"/>
+
+  <!-- Makefile -->
+  <style name="makefile:trailing-tab"      background="error_container" foreground="on_error_container"/>
+
+  <!-- Others -->
+  <style name="mooscript:special-vars"     foreground="secondary"/>
+  <style name="perl:pod"                   foreground="tertiary"/>
+  <style name="python:builtin-object"     foreground="secondary"/>
+  <style name="python:boolean"             foreground="secondary"/>
+  <style name="python:builtin-constant"    foreground="secondary"/>
+  <style name="python:special-variable"    foreground="fg" italic="true"/>
+  <style name="python:string-conversion"   foreground="tertiary"/>
+  <style name="ruby:module-handler"        foreground="error"/>
+  <style name="ruby:regex"                 foreground="tertiary"/>
+  <style name="ruby:symbol"                foreground="secondary"/>
+  <style name="rust:scope"                 foreground="primary" bold="true"/>
+  <style name="scheme:any-function"        foreground="secondary"/>
+  <style name="scheme:parens"              foreground="outline"/>
+  <style name="sh:dollar"                  foreground="error"/>
+  <style name="sh:function"                foreground="secondary"/>
+  <style name="sh:variable"                foreground="tertiary"/>
+  <style name="sh:variable-definition"     foreground="primary"/>
+  <style name="xml:cdata-delim"            foreground="outline"/>
+  <style name="xml:doctype"                foreground="outline"/>
+  <style name="xml:entity"                 foreground="secondary"/>
+  <style name="xml:tags"                   foreground="primary"/>
+</style-scheme>

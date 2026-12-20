@@ -261,9 +261,11 @@ static bool updateVSCodeSettings(const QString &path, bool isDark) {
     QFile::copy(path, bakPath);
   }
 
-  // Set workbench.colorTheme directly to Plasma Theme Master
+  // Set active colorTheme plus preferred dark/light themes (used when window.autoDetectColorScheme is enabled)
   QString targetTheme = isDark ? "Plasma Theme Master" : "Plasma Theme Master Light";
   root["workbench.colorTheme"] = targetTheme;
+  root["workbench.preferredDarkColorTheme"] = "Plasma Theme Master";
+  root["workbench.preferredLightColorTheme"] = "Plasma Theme Master Light";
 
   // Clean up piggybacked colorCustomizations so they do not override our native theme
   static const QStringList piggybackKeys = {
@@ -341,6 +343,13 @@ int main(int argc, char *argv[]) {
   };
 
   QList<EditorTarget> targets = {
+    {
+      QDir::homePath() + "/.antigravity/extensions",
+      {
+        QDir::homePath() + "/.config/Antigravity/User/settings.json",
+        QDir::homePath() + "/.config/Antigravity IDE/User/settings.json"
+      }
+    },
     {
       QDir::homePath() + "/.antigravity-ide/extensions",
       {

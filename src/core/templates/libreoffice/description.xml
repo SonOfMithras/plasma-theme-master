@@ -2,13 +2,13 @@
 <description xmlns="http://openoffice.org/extensions/description/2006"
              xmlns:d="http://openoffice.org/extensions/description/2006"
              xmlns:xlink="http://www.w3.org/1999/xlink">
-    <identifier value="dev.noctalia.libreoffice.theme" />
+    <identifier value="dev.ptm.libreoffice.theme" />
     <version value="1.0.0" />
     <publisher>
-        <name xlink:href="https://github.com/noctalia-dev/community-templates" lang="en">Noctalia</name>
+        <name xlink:href="https://github.com/ptm-dev/community-templates" lang="en">PTM</name>
     </publisher>
     <display-name>
-        <name lang="en">Noctalia Theme</name>
+        <name lang="en">PTM Theme</name>
     </display-name>
     <extension-description>
         <src xlink:href="pkg-description.en" lang="en" />

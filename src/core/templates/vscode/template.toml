@@ -22,6 +22,17 @@ output_path = [
 requires_path = "~/.vscode-oss"
 post_hook = "plasma-theme-master-helper-vscode"
 
+[templates.antigravity]
+input_path = "vscode.json"
+output_path = [
+	"~/.antigravity/extensions/ptm.ptmtheme-0.0.5-universal/themes/PTMTheme-color-theme.json",
+	"~/.antigravity/extensions/ptm.ptmtheme-0.0.5/themes/PTMTheme-color-theme.json",
+	"~/.antigravity/extensions/plasma-theme-master.plasma-theme-master-1.0.0-universal/themes/PTMTheme-color-theme.json",
+	"~/.antigravity/extensions/plasma-theme-master.plasma-theme-master-1.0.0/themes/PTMTheme-color-theme.json",
+]
+requires_path = "~/.antigravity"
+post_hook = "plasma-theme-master-helper-vscode"
+
 [templates.antigravity_ide]
 input_path = "vscode.json"
 output_path = [

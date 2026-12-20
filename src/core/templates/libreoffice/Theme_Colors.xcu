@@ -4,14 +4,14 @@
      against LibreOffice/core's own officecfg/registry/schema/org/openoffice/Office/UI.xcs, the
      authoritative source for every ColorScheme property name and description used below,
      including FieldColor, which really does control input-widget backgrounds despite its name
-     reading like a document-field-shading setting at first glance). Chrome roles map to Noctalia
+     reading like a document-field-shading setting at first glance). Chrome roles map to PTM
      colors. Document/BASIC-editor colors stay literal, legible regardless of chrome darkness,
      same reasoning as darktable's neutral photo-viewing background: these are functional, not
      chrome. -->
 <oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" oor:name="UI" oor:package="org.openoffice.Office">
   <node oor:name="ColorScheme">
     <node oor:name="ColorSchemes">
-      <node oor:name="Noctalia" oor:op="fuse">
+      <node oor:name="PTM" oor:op="fuse">
         <node oor:name="AppBackground"><prop oor:name="Color" oor:op="fuse"><value>{{colors.surface.default.hex_stripped}}</value></prop></node>
         <node oor:name="DocColor"><prop oor:name="Color" oor:op="fuse"><value>f7f7fa</value></prop></node>
         <node oor:name="FontColor"><prop oor:name="Color" oor:op="fuse"><value>1a1a1a</value></prop></node>

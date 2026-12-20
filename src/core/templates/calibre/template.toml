@@ -1,0 +1,11 @@
+[catalog.calibre]
+name = "calibre"
+category = "misc"
+
+# calibre keeps its palettes inside gui.json, so the palette is rendered to the
+# cache and apply.sh merges it in, for the native and the Flatpak build.
+[templates.calibre]
+input_path = "palette.json"
+output_path = "$XDG_CACHE_HOME/ptm/calibre/palette.json"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+undo_hook = "bash '{{ config_dir }}/apply.sh' undo"

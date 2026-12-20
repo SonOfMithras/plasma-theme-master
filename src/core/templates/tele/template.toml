@@ -1,0 +1,8 @@
+[catalog.tele]
+name = "tele"
+category = "chat"
+
+[templates.tele]
+input_path_modes = { dark = "tele-colors-dark.yml", light = "tele-colors-light.yml" }
+output_path = "~/.config/tele/themes/ptm.yml"
+requires_path = "~/.config/tele"

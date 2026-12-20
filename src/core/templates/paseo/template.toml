@@ -1,0 +1,8 @@
+[catalog.paseo]
+name = "Paseo"
+category = "ai"
+
+[templates.paseo]
+input_path = "palette.json.template"
+output_path = "$XDG_STATE_HOME/ptm-paseo/palette.json"
+requires_path = "~/.paseo"

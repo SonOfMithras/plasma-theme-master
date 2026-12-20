@@ -93,11 +93,14 @@ QStringList CommunityTemplateCatalog::templateSearchPaths() {
     // 4. System installed templates
     paths << "/usr/share/plasma-theme-master/templates";
 
-    // 5. Generic data locations
-    QString dataLoc = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
-                                            "plasma-theme-master/templates",
-                                            QStandardPaths::LocateDirectory);
-    if (!dataLoc.isEmpty() && !paths.contains(dataLoc)) paths << dataLoc;
+    // 5. Generic data locations (XDG_DATA_DIRS, including Nix store / Flatpak / custom prefixes)
+    const QStringList dataLocs = QStandardPaths::locateAll(
+        QStandardPaths::GenericDataLocation,
+        "plasma-theme-master/templates",
+        QStandardPaths::LocateDirectory);
+    for (const QString &loc : dataLocs) {
+        if (!loc.isEmpty() && !paths.contains(loc)) paths << loc;
+    }
 
     return paths;
 }

@@ -1,0 +1,16 @@
+[catalog.gnome-text-editor]
+name = "GNOME Text Editor"
+category = "editor"
+
+# GtkSourceView 5 style schemes are picked up from the user data directory.
+# "PTM" is the light scheme; GNOME Text Editor swaps to "PTM Dark"
+# automatically when the style variant follows the system.
+[templates.gnome_text_editor]
+input_path  = "ptm.xml"
+output_path = "$XDG_DATA_HOME/gtksourceview-5/styles/ptm.xml"
+index       = 0
+
+[templates.gnome_text_editor_dark]
+input_path  = "ptm-dark.xml"
+output_path = "$XDG_DATA_HOME/gtksourceview-5/styles/ptm-dark.xml"
+index       = 1

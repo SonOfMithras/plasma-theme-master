@@ -1,0 +1,7 @@
+[catalog.cachyos-pi]
+name = "CachyOS Package Installer"
+category = "system"
+
+[templates.cachyos-pi]
+input_path = "ptm.json"
+output_path = "$XDG_CONFIG_HOME/CachyOS/cachyos-pi/ptm/theme.json"

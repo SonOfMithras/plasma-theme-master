@@ -1,0 +1,102 @@
+colourful: true
+
+filekinds:
+  normal: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  directory: {foreground: "{{ colors.primary.default.hex }}"}
+  symlink: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+  pipe: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  block_device: {foreground: "{{ colors.terminal_bright_red.default.hex }}"}
+  char_device: {foreground: "{{ colors.terminal_bright_red.default.hex }}"}
+  socket: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  special: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  executable: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  mount_point: {foreground: "{{ colors.terminal_bright_cyan.default.hex }}"}
+
+perms:
+  user_read: {foreground: "{{ colors.terminal_foreground.default.hex }}"}
+  user_write: {foreground: "{{ colors.terminal_normal_yellow.default.hex }}"}
+  user_execute_file: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  user_execute_other: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  group_read: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  group_write: {foreground: "{{ colors.terminal_normal_yellow.default.hex }}"}
+  group_execute: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  other_read: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  other_write: {foreground: "{{ colors.terminal_normal_yellow.default.hex }}"}
+  other_execute: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  special_user_file: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  special_other: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  attribute: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+
+size:
+  major: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  minor: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+  number_byte: {foreground: "{{ colors.terminal_foreground.default.hex }}"}
+  number_kilo: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  number_mega: {foreground: "{{ colors.terminal_normal_blue.default.hex }}"}
+  number_giga: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  number_huge: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+  unit_byte: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  unit_kilo: {foreground: "{{ colors.terminal_normal_blue.default.hex }}"}
+  unit_mega: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  unit_giga: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  unit_huge: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+
+users:
+  user_you: {foreground: "{{ colors.terminal_foreground.default.hex }}"}
+  user_root: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+  user_other: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  group_yours: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  group_other: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  group_root: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+
+links:
+  normal: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+  multi_link_file: {foreground: "{{ colors.terminal_bright_cyan.default.hex }}"}
+
+git:
+  new: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  modified: {foreground: "{{ colors.terminal_normal_yellow.default.hex }}"}
+  deleted: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+  renamed: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+  typechange: {foreground: "{{ colors.terminal_bright_magenta.default.hex }}"}
+  ignored: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  conflicted: {foreground: "{{ colors.error.default.hex }}"}
+
+git_repo:
+  branch_main: {foreground: "{{ colors.terminal_foreground.default.hex }}"}
+  branch_other: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  git_clean: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  git_dirty: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+
+security_context:
+  colon: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  user: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+  role: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+  typ: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  range: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+
+file_type:
+  image: {foreground: "{{ colors.terminal_normal_yellow.default.hex }}"}
+  video: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+  music: {foreground: "{{ colors.terminal_normal_green.default.hex }}"}
+  lossless: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+  crypto: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  document: {foreground: "{{ colors.terminal_foreground.default.hex }}"}
+  compressed: {foreground: "{{ colors.terminal_bright_magenta.default.hex }}"}
+  temp: {foreground: "{{ colors.terminal_bright_red.default.hex }}"}
+  compiled: {foreground: "{{ colors.terminal_bright_cyan.default.hex }}"}
+  build: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+  source: {foreground: "{{ colors.terminal_normal_blue.default.hex }}"}
+
+punctuation: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}
+date: {foreground: "{{ colors.terminal_normal_yellow.default.hex }}"}
+inode: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+blocks: {foreground: "{{ colors.on_surface_variant.default.hex }}"}
+header: {foreground: "{{ colors.terminal_foreground.default.hex }}"}
+octal: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+flags: {foreground: "{{ colors.terminal_normal_magenta.default.hex }}"}
+
+symlink_path: {foreground: "{{ colors.terminal_normal_cyan.default.hex }}"}
+control_char: {foreground: "{{ colors.terminal_bright_cyan.default.hex }}"}
+broken_symlink: {foreground: "{{ colors.terminal_normal_red.default.hex }}"}
+broken_path_overlay: {foreground: "{{ colors.terminal_bright_black.default.hex }}"}

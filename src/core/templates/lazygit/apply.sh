@@ -73,9 +73,13 @@ function print_theme() {
     }
 
     if (in_gui) {
-        # Check if we hit the "theme:" key inside gui.
+        # Check if we hit the "theme:" key inside gui. Only insert the new
+        # block if it was not already placed before a sibling key; the old
+        # theme body is discarded either way.
         if ($0 ~ /^  theme[[:space:]]*:/) {
-            print_theme()
+            if (!saw_theme) {
+                print_theme()
+            }
             in_theme = 1
             next
         }

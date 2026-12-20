@@ -1,4 +1,5 @@
 #include "PaletteCatalog.h"
+#include "KConfigCompat.h"
 #include "TemplateConfig.h"
 #include "TemplateApplyService.h"
 #include "UniversalThemeExporter.h"
@@ -112,10 +113,13 @@ QStringList PaletteCatalog::paletteSearchPaths() {
 
     paths << "/usr/share/plasma-theme-master/palettes";
 
-    QString dataLoc = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
-                                            "plasma-theme-master/palettes",
-                                            QStandardPaths::LocateDirectory);
-    if (!dataLoc.isEmpty() && !paths.contains(dataLoc)) paths << dataLoc;
+    const QStringList dataLocs = QStandardPaths::locateAll(
+        QStandardPaths::GenericDataLocation,
+        "plasma-theme-master/palettes",
+        QStandardPaths::LocateDirectory);
+    for (const QString &loc : dataLocs) {
+        if (!loc.isEmpty() && !paths.contains(loc)) paths << loc;
+    }
 
     return paths;
 }
@@ -559,7 +563,7 @@ bool PaletteCatalog::applyPalette(const QString &paletteName, const QString &mod
         wmGroup.writeEntry(QStringLiteral("inactiveBlend"), toCsv(up.windowFg));
         wmGroup.writeEntry(QStringLiteral("inactiveForeground"), toCsv(up.windowFg));
 
-        kdeglobals.sync();
+        syncKConfig(kdeglobals);
     }
 
     // =========================================================================

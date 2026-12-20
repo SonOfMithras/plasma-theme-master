@@ -6,3 +6,25 @@ category = "ai"
 input_path = "antigravity.json"
 output_path = "~/.gemini/config/theme.json"
 post_hook = "bash '{{ config_dir }}/apply.sh'"
+
+[templates.antigravity_dot]
+input_path = "vscode.json"
+output_path = [
+	"~/.antigravity/extensions/ptm.ptmtheme-0.0.5-universal/themes/PTMTheme-color-theme.json",
+	"~/.antigravity/extensions/ptm.ptmtheme-0.0.5/themes/PTMTheme-color-theme.json",
+	"~/.antigravity/extensions/plasma-theme-master.plasma-theme-master-1.0.0-universal/themes/PTMTheme-color-theme.json",
+	"~/.antigravity/extensions/plasma-theme-master.plasma-theme-master-1.0.0/themes/PTMTheme-color-theme.json",
+]
+requires_path = "~/.antigravity"
+post_hook = "bash '{{ config_dir }}/apply.sh'"
+
+[templates.antigravity_ide]
+input_path = "vscode.json"
+output_path = [
+	"~/.antigravity-ide/extensions/ptm.ptmtheme-0.0.5-universal/themes/PTMTheme-color-theme.json",
+	"~/.antigravity-ide/extensions/ptm.ptmtheme-0.0.5/themes/PTMTheme-color-theme.json",
+	"~/.antigravity-ide/extensions/plasma-theme-master.plasma-theme-master-1.0.0-universal/themes/PTMTheme-color-theme.json",
+	"~/.antigravity-ide/extensions/plasma-theme-master.plasma-theme-master-1.0.0/themes/PTMTheme-color-theme.json",
+]
+requires_path = "~/.antigravity-ide"
+post_hook = "bash '{{ config_dir }}/apply.sh'"

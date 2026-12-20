@@ -1,0 +1,11 @@
+[catalog.tidemail]
+name = "TideMail"
+category = "misc"
+
+# TideMail loads custom themes from $XDG_CONFIG_HOME/tidemail/themes/<name>.toml and
+# stores the choice as theme = "user/<name>". The file is rendered straight into that
+# folder, so no hook is needed; the theme is picked once with `T` in TideMail.
+[templates.tidemail]
+input_path = "tidemail.toml"
+output_path = "$XDG_CONFIG_HOME/tidemail/themes/ptm.toml"
+requires_path = "~/.config/tidemail"

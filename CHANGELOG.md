@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.5] - 2026-12-20
+
+### Added
+- **Expanded Color Palette Catalog (135 Bundled Palettes)**
+  - Synced upstream community palettes from `noctalia-dev/community-palettes` (111 → 125 community palettes + 10 official palettes), migrating upstream's snake_case JSON definitions into PTM's color schema.
+  - Added 14 new palettes (`ADW-green`, `Birds of Paradise`, `Cattppuccin Abyssal`, `Chocolatada`, `Fen`, `Frutilla`, `Gnome`, `Gruvbox Hard`, `Loam Hard`, `Loam Hard Forest`, `Monet`, `Noctalia Classic`, `One Dark Warmer`, `WeebPunk`), renamed `Espresso Cream` → `Cream Espresso`, and updated `Osaka jade`.
+- **Expanded App Template Catalog (137 Bundled Templates)**
+  - Added 42 new application templates sourced and adapted from `noctalia-dev/community-templates` (including `betterbird`, `cachyos-pi`, `calibre`, `chromium-based`, `dux-icons-color`, `dux-icons-standard`, `eza`, `gnome-text-editor`, `herdr-app`, `hermes`, `hyprfm`, `iamb`, `ibus`, `lazydocker`, `meiro`, `nordend`, `openmeters`, `paseo`, `qbittorrent`, `rawmakase`, `retch`, `rhun`, `rummage`, `sable`, `seanime`, `serein`, `silverbullet`, `slick`, `spicetify-ptm`, `stremio-enhanced`, `sublime-merge`, `sublime-text`, `tele`, `tern`, `thunar`, `tidemail`, `tinkerwell`, `vivaldi`, `wayvr`, and more) while excluding non-Plasma WM/DE templates.
+  - Converted mode-conditional templates (`ibus`, `tinkerwell`, `tele`) to native `input_path_modes` (`dark` / `light`) and adapted pipeline filters (`spicetify-ptm`) for full `TemplateEngine` compatibility.
+- **Full NixOS & Home Manager Flake Support**
+  - Updated `flake.nix` to `2.1.5` with `KF6::ColorScheme`, wrapped runtime hook utilities, automatic user systemd service installation, `nixosModules.default` (`programs.plasma-theme-master`), `homeManagerModules.default` (`services.plasma-theme-master`), `overlays.default`, and `devShells.default`.
+
+### Changed
+- **Upstream App Template Improvements**
+  - Selectively merged upstream fixes across 19 existing templates (`claude-code` `CLAUDE_CONFIG_DIR` support, `fcitx5` `DarkTheme` sync, `feishin` & `karere` Flatpak entries, `fuzzel` `~`-relative includes, `fzf` bounded `--color` option replacement, `halloy` `--require-handler` signal safety, `heroiclauncher` Heroic 2.22 variables, `lazygit`, `obs`, `opencode`, `telegram`, `yazi` live reload via `ya emit-to`, `zellij` full component palette, and `discord`) while preserving all PTM-specific customizations.
+- **Antigravity IDE & VS Code Preferred Themes**
+  - `plasma-theme-master-helper-vscode` and the `antigravity` template hook now configure `"workbench.preferredDarkColorTheme": "Plasma Theme Master"` and `"workbench.preferredLightColorTheme": "Plasma Theme Master Light"` alongside `"workbench.colorTheme"`, and deploy to both `~/.antigravity/extensions` and `~/.antigravity-ide/extensions`.
+- **`XDG_DATA_DIRS` Theme & Catalog Discovery**
+  - Updated `ThemeReader` (`listGlobalThemes`, `listKvantumThemes`, `listGtkThemes`), `PaletteCatalog`, and `CommunityTemplateCatalog` to search all `QStandardPaths` `GenericDataLocation` directories (`locateAll` / `standardLocations`) so user overrides in `~/.local/share` never shadow system or Nix store data paths.
+- **KF6 6.33+ Build Compatibility**
+  - Added version-guarded `KConfigCompat.h` (`syncKConfig`) using `KConfig::syncNow()` on KF6 >= 6.33 and `KConfig::sync()` on older KF6 releases, eliminating deprecation warnings.
+- **Documentation Refresh**
+  - Streamlined `README.md` and updated CLI references, custom `template.toml` manifest examples, NixOS flake instructions, and app notes.
+
+### Fixed
+- **tmux Template Colors & Live Reload**
+  - Added idempotent 24-bit TrueColor (`*:RGB` / `*256col*:Tc`) configuration so hex colors aren't quantized in `xterm-256color` terminals (such as Konsole).
+  - Updated `window-status-current-style` and `status-left-style` to highlight active tabs using the palette's primary accent tokens.
+  - Fixed `tmux/apply.sh` failing when no prior `tmux.conf` existed, replaced `$XDG_CONFIG_HOME` in `source-file` with a `~`-relative path, fixed live-reloading of configless/symlinked tmux servers with `refresh-client -S`, and added `tmux/undo.sh`.
+
 ## [2.1.0] - 2026-10-23
 
 ### Added

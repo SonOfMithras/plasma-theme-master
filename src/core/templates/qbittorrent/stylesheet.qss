@@ -1,0 +1,40 @@
+/* qBittorrent applies config.json's palette to focused windows only, and has
+ * no keys for selection or placeholder colors. Colors only, no layout. */
+
+QWidget {
+    color: {{ colors.on_surface.default.hex }};
+    background-color: {{ colors.surface.default.hex }};
+    selection-background-color: {{ colors.primary.default.hex }};
+    selection-color: {{ colors.on_primary.default.hex }};
+}
+
+QLabel, QCheckBox, QRadioButton {
+    background-color: transparent;
+}
+
+QWidget:disabled {
+    color: {{ colors.outline.default.hex }};
+}
+
+QAbstractItemView, QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox {
+    background-color: {{ colors.surface_container_low.default.hex }};
+    alternate-background-color: {{ colors.surface_container.default.hex }};
+}
+
+QAbstractItemView {
+    selection-background-color: {{ colors.secondary_container.default.hex }};
+    selection-color: {{ colors.on_secondary_container.default.hex }};
+}
+
+QPushButton, QComboBox, QHeaderView, QTabBar, QScrollBar {
+    background-color: {{ colors.surface_container_high.default.hex }};
+}
+
+QMenu, QToolTip {
+    background-color: {{ colors.surface_container.default.hex }};
+    color: {{ colors.on_surface.default.hex }};
+}
+
+QLineEdit, QTextEdit, QPlainTextEdit {
+    placeholder-text-color: {{ colors.on_surface_variant.default.hex }};
+}

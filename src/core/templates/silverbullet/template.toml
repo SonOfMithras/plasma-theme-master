@@ -1,0 +1,7 @@
+[catalog.silverbullet]
+name = "SilverBullet"
+category = "editor"
+
+[templates.silverbullet]
+input_path = "PTM.md"
+output_path_dynamic = "python3 '{{ config_dir }}/space-paths.py'"

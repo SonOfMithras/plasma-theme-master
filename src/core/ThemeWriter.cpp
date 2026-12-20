@@ -1,4 +1,5 @@
 #include "ThemeWriter.h"
+#include "KConfigCompat.h"
 #include <QCoreApplication>
 #include <QApplication>
 #include <KColorScheme>
@@ -26,7 +27,7 @@ void ThemeWriter::setAutoLookAndFeel(bool enabled) {
   KConfig config(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("KDE"));
   group.writeEntry("AutomaticLookAndFeel", enabled);
-  config.sync();
+  syncKConfig(config);
   Logger::log("System AutomaticLookAndFeel set to " +
                   QString(enabled ? "true" : "false"),
               Logger::Info);
@@ -39,7 +40,7 @@ void ThemeWriter::enforceKWinNightColorActive() {
   KConfig config(QStringLiteral("kwinrc"), KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("NightColor"));
   group.writeEntry("Active", true);
-  config.sync();
+  syncKConfig(config);
 
   // Tell KWin to reconfigure
   QDBusMessage message = QDBusMessage::createMethodCall(
@@ -64,7 +65,7 @@ void ThemeWriter::setKWinTemperatures(int dayTemp, int nightTemp) {
   KConfigGroup group = config.group(QStringLiteral("NightColor"));
   group.writeEntry("DayTemperature", dayTemp);
   group.writeEntry("NightTemperature", nightTemp);
-  config.sync();
+  syncKConfig(config);
 
   // Tell KWin to reconfigure
   QDBusMessage message = QDBusMessage::createMethodCall(
@@ -118,7 +119,7 @@ bool ThemeWriter::setKvantumTheme(const QString &themeName, bool force) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("theme"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Wrote Kvantum theme to config: \"" + themeName + "\"",
               Logger::Info);
   return true;
@@ -128,7 +129,7 @@ void ThemeWriter::setDefaultDarkTheme(const QString &themeName) {
   KConfig config(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("KDE"));
   group.writeEntry(QStringLiteral("DefaultDarkLookAndFeel"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set DefaultDarkLookAndFeel to \"" + themeName + "\"",
               Logger::Info);
 }
@@ -137,7 +138,7 @@ void ThemeWriter::setDefaultLightTheme(const QString &themeName) {
   KConfig config(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("KDE"));
   group.writeEntry(QStringLiteral("DefaultLightLookAndFeel"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set DefaultLightLookAndFeel to \"" + themeName + "\"",
               Logger::Info);
 }
@@ -166,7 +167,7 @@ bool ThemeWriter::applyGlobalTheme(const QString &themeName, bool force) {
   KConfig kdeglobals(QStringLiteral("kdeglobals"), KConfig::SimpleConfig);
   KConfigGroup kdeGroup = kdeglobals.group(QStringLiteral("KDE"));
   kdeGroup.writeEntry(QStringLiteral("widgetStyle"), QStringLiteral("Breeze"));
-  kdeglobals.sync();
+  syncKConfig(kdeglobals);
 
   QProcess process;
   process.start(tool, QStringList() << QStringLiteral("-a") << themeName);
@@ -274,7 +275,7 @@ bool ThemeWriter::applyColorScheme(const QString &schemeName, bool force) {
             KConfigGroup kdeGroup = kdeglobals.group(QStringLiteral("KDE"));
             kdeGroup.writeEntry(QStringLiteral("AutomaticLookAndFeel"), true);
         }
-        kdeglobals.sync();
+        syncKConfig(kdeglobals);
     }
 
     // Ensure GNOME/XDG portal color-scheme matches the target darkness
@@ -339,7 +340,7 @@ void ThemeWriter::setSolarDayOffset(int minutes) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("SolarDayOffset"), minutes);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set SolarDayOffset to " + QString::number(minutes), Logger::Info);
 }
 
@@ -350,7 +351,7 @@ void ThemeWriter::setSolarNightOffset(int minutes) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("SolarNightOffset"), minutes);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set SolarNightOffset to " + QString::number(minutes), Logger::Info);
 }
 
@@ -361,7 +362,7 @@ void ThemeWriter::setReenableAutoOnScheduledChange(bool enabled) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("ReenableAutoOnScheduledChange"), enabled);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set ReenableAutoOnScheduledChange to " +
                   QString(enabled ? "true" : "false"),
               Logger::Info);
@@ -374,7 +375,7 @@ void ThemeWriter::setTemporaryOverride(const QString &overrideMode) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("State"));
   group.writeEntry(QStringLiteral("TemporaryOverride"), overrideMode);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set TemporaryOverride to " + overrideMode, Logger::Info);
 }
 
@@ -386,7 +387,7 @@ void ThemeWriter::clearTemporaryOverride() {
   KConfigGroup group = config.group(QStringLiteral("State"));
   group.deleteEntry(QStringLiteral("TemporaryOverride"));
   group.deleteEntry(QStringLiteral("OverrideScheduledState"));
-  config.sync();
+  syncKConfig(config);
   Logger::log("Cleared TemporaryOverride and OverrideScheduledState", Logger::Info);
 }
 
@@ -397,7 +398,7 @@ void ThemeWriter::setOverrideScheduledState(const QString &state) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("State"));
   group.writeEntry(QStringLiteral("OverrideScheduledState"), state);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set OverrideScheduledState to " + state, Logger::Info);
 }
 
@@ -408,7 +409,7 @@ void ThemeWriter::setDayKvantumTheme(const QString &themeName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("DayKvantumTheme"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set DayKvantumTheme to \"" + themeName + "\"", Logger::Info);
 }
 
@@ -419,7 +420,7 @@ void ThemeWriter::setNightKvantumTheme(const QString &themeName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("NightKvantumTheme"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set NightKvantumTheme to \"" + themeName + "\"", Logger::Info);
 }
 
@@ -525,7 +526,7 @@ void ThemeWriter::setDayFlatpakTheme(const QString &themeName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("DayFlatpakTheme"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set DayFlatpakTheme to \"" + themeName + "\"", Logger::Info);
 }
 
@@ -536,7 +537,7 @@ void ThemeWriter::setNightFlatpakTheme(const QString &themeName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("NightFlatpakTheme"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set NightFlatpakTheme to \"" + themeName + "\"", Logger::Info);
 }
 
@@ -547,7 +548,7 @@ void ThemeWriter::setFlatpakFollowsGtk(bool follow) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("FlatpakFollowsGtk"), follow);
-  config.sync();
+  syncKConfig(config);
   Logger::log(QString("Set FlatpakFollowsGtk to: %1").arg(follow),
               Logger::Info);
 }
@@ -559,7 +560,7 @@ void ThemeWriter::setDayGtkTheme(const QString &themeName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("DayGtkTheme"), themeName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set DayGtkTheme to \"" + themeName + "\"", Logger::Info);
 }
 
@@ -570,7 +571,7 @@ void ThemeWriter::setNightGtkTheme(const QString &themeName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group(QStringLiteral("General"));
   group.writeEntry(QStringLiteral("NightGtkTheme"), themeName);
-  config.sync();
+  syncKConfig(config);
   qDebug() << "Set NightGtkTheme to" << themeName;
 }
 
@@ -605,7 +606,7 @@ void ThemeWriter::setKlassyPreset(const QString &presetName, bool force) {
     KConfig config(path, KConfig::SimpleConfig);
     KConfigGroup group = config.group("State");
     group.writeEntry("LastAppliedKlassyPreset", presetName);
-    config.sync();
+    syncKConfig(config);
 
   } else {
     QString err = QString::fromUtf8(process.readAllStandardError()).trimmed();
@@ -620,7 +621,7 @@ void ThemeWriter::setDayKlassyPreset(const QString &presetName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group("General");
   group.writeEntry("DayKlassyPreset", presetName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set DayKlassyPreset to \"" + presetName + "\"", Logger::Info);
 }
 
@@ -631,7 +632,7 @@ void ThemeWriter::setNightKlassyPreset(const QString &presetName) {
   KConfig config(path, KConfig::SimpleConfig);
   KConfigGroup group = config.group("General");
   group.writeEntry("NightKlassyPreset", presetName);
-  config.sync();
+  syncKConfig(config);
   Logger::log("Set NightKlassyPreset to \"" + presetName + "\"", Logger::Info);
 }
 

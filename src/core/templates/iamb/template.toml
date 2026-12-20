@@ -1,0 +1,7 @@
+[catalog.iamb]            # the id users enable; must match the directory name
+name     = "iamb"         # display name in Settings
+category = "chat"
+
+[templates.iamb]          # one or more render entries
+input_path  = "iamb.toml"                              # a file in this directory
+output_path = "$XDG_CONFIG_HOME/iamb/themes/ptm.toml"  # where the rendered file lands

@@ -1,8 +1,8 @@
-// Noctalia palette for Mailspring.
+// PTM palette for Mailspring.
 //
 // Mailspring's own stylesheets (/static and /internal_packages) are LESS that reads the
 // variables declared in base/ui-variables.less, so reassigning them here recolors the whole
-// app. Rendered by Noctalia on every theme change; Mailspring compiles LESS at startup, so
+// app. Rendered by PTM on every theme change; Mailspring compiles LESS at startup, so
 // restart it to pick up new colors.
 
 @import 'base/ui-variables';
@@ -118,7 +118,7 @@
 // A handful of things variables cannot reach: Mailspring ships dark-on-light PNG icons, mail
 // labels with baked-in colors, and shadows drawn for a white page. Mailspring's own ui-dark
 // theme carries the same rules. Guarded on the palette, so light palettes are untouched.
-.noctalia-dark-fixups() when (lightness(@background-primary) < 50%) {
+.ptm-dark-fixups() when (lightness(@background-primary) < 50%) {
   .thread-icon:not(.thread-icon-unread):not(.thread-icon-star) {
     filter: invert(100%);
   }
@@ -137,4 +137,4 @@
     border-bottom: none;
   }
 }
-.noctalia-dark-fixups();
+.ptm-dark-fixups();

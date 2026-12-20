@@ -1,4 +1,4 @@
-#!/usr/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
 # Discover Obsidian vaults and configure snippet + baseTheme.

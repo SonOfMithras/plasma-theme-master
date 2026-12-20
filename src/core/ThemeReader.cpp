@@ -16,9 +16,22 @@ QStringList ThemeReader::listKvantumThemes() {
       QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) +
           QStringLiteral("/Kvantum"),
       QStandardPaths::writableLocation(QStandardPaths::HomeLocation) +
-          QStringLiteral("/.themes"),
-      QStringLiteral("/usr/share/Kvantum"),
-      QStringLiteral("/usr/share/themes")};
+          QStringLiteral("/.themes")};
+
+  const QStringList dataDirs =
+      QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
+  for (const QString &dir : dataDirs) {
+    const QString kvDir = dir + QStringLiteral("/Kvantum");
+    if (!paths.contains(kvDir))
+      paths.append(kvDir);
+    const QString thmDir = dir + QStringLiteral("/themes");
+    if (!paths.contains(thmDir))
+      paths.append(thmDir);
+  }
+  if (!paths.contains(QStringLiteral("/usr/share/Kvantum")))
+    paths.append(QStringLiteral("/usr/share/Kvantum"));
+  if (!paths.contains(QStringLiteral("/usr/share/themes")))
+    paths.append(QStringLiteral("/usr/share/themes"));
 
   for (const QString &path : paths) {
     if (!QDir(path).exists())
@@ -140,10 +153,16 @@ double ThemeReader::nativeLongitude() {
 
 QStringList ThemeReader::listGlobalThemes() {
   QStringList themes;
-  QStringList searchPaths = {
+  QStringList searchPaths = QStandardPaths::locateAll(
+      QStandardPaths::GenericDataLocation,
+      QStringLiteral("plasma/look-and-feel"), QStandardPaths::LocateDirectory);
+  const QString userLnf =
       QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) +
-          QStringLiteral("/plasma/look-and-feel"),
-      QStringLiteral("/usr/share/plasma/look-and-feel")};
+      QStringLiteral("/plasma/look-and-feel");
+  if (!searchPaths.contains(userLnf))
+    searchPaths.prepend(userLnf);
+  if (!searchPaths.contains(QStringLiteral("/usr/share/plasma/look-and-feel")))
+    searchPaths.append(QStringLiteral("/usr/share/plasma/look-and-feel"));
 
   for (const QString &path : searchPaths) {
     if (!QDir(path).exists())
@@ -241,10 +260,17 @@ QStringList ThemeReader::listGtkThemes() {
   QStringList themes;
   QStringList paths = {
       QStandardPaths::writableLocation(QStandardPaths::HomeLocation) +
-          QStringLiteral("/.themes"),
-      QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) +
-          QStringLiteral("/themes"),
-      QStringLiteral("/usr/share/themes")};
+          QStringLiteral("/.themes")};
+
+  const QStringList dataDirs =
+      QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
+  for (const QString &dir : dataDirs) {
+    const QString thmDir = dir + QStringLiteral("/themes");
+    if (!paths.contains(thmDir))
+      paths.append(thmDir);
+  }
+  if (!paths.contains(QStringLiteral("/usr/share/themes")))
+    paths.append(QStringLiteral("/usr/share/themes"));
 
   for (const QString &path : paths) {
     if (!QDir(path).exists())

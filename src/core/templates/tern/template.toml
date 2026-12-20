@@ -1,0 +1,11 @@
+[catalog.tern]
+name = "Tern"
+category = "terminal"
+
+[templates.tern-dark]
+input_path = "ptm-dark.css"
+output_path = "$XDG_CONFIG_HOME/tern/themes/ptm-dark.css"
+
+[templates.tern-light]
+input_path = "ptm-light.css"
+output_path = "$XDG_CONFIG_HOME/tern/themes/ptm-light.css"

@@ -213,6 +213,8 @@ rm -rf "$HOME/.vscode/extensions/noctalia"* 2>/dev/null || true
 rm -rf "$HOME/.vscode-oss/extensions/ptm.ptmtheme"* 2>/dev/null || true
 rm -rf "$HOME/.vscode-oss/extensions/plasma-theme-master.plasma-theme-master"* 2>/dev/null || true
 rm -rf "$HOME/.vscode-oss/extensions/noctalia"* 2>/dev/null || true
+rm -rf "$HOME/.antigravity/extensions/ptm.ptmtheme"* 2>/dev/null || true
+rm -rf "$HOME/.antigravity/extensions/plasma-theme-master.plasma-theme-master"* 2>/dev/null || true
 rm -rf "$HOME/.antigravity-ide/extensions/ptm.ptmtheme"* 2>/dev/null || true
 rm -rf "$HOME/.antigravity-ide/extensions/plasma-theme-master.plasma-theme-master"* 2>/dev/null || true
 rm -rf "$HOME/.cursor/extensions/ptm.ptmtheme"* 2>/dev/null || true

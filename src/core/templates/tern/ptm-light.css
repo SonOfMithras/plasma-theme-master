@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  --page: {{ colors.surface.light.hex }};
+  --ink: {{ colors.on_surface.light.hex }};
+  --t1: var(--ink);
+  --t2: {{ colors.on_surface_variant.light.hex }};
+  --accent: {{ colors.primary.light.hex }};
+  --accent-ink: var(--accent);
+  --ok: {{ colors.terminal_normal_green.light.hex }};
+  --warn: {{ colors.terminal_normal_yellow.light.hex }};
+  --bad: {{ colors.error.light.hex }};
+  --tv-bg: {{ colors.terminal_background.light.hex }};
+  --tv-fg: {{ colors.terminal_foreground.light.hex }};
+  --tv-cur: {{ colors.terminal_cursor.light.hex }};
+  --tv-cur-ink: {{ colors.terminal_cursor_text.light.hex }};
+  --ansi0: {{ colors.terminal_normal_black.light.hex }};
+  --ansi1: {{ colors.terminal_normal_red.light.hex }};
+  --ansi2: {{ colors.terminal_normal_green.light.hex }};
+  --ansi3: {{ colors.terminal_normal_yellow.light.hex }};
+  --ansi4: {{ colors.terminal_normal_blue.light.hex }};
+  --ansi5: {{ colors.terminal_normal_magenta.light.hex }};
+  --ansi6: {{ colors.terminal_normal_cyan.light.hex }};
+  --ansi7: {{ colors.terminal_normal_white.light.hex }};
+  --ansi8: {{ colors.terminal_bright_black.light.hex }};
+  --ansi9: {{ colors.terminal_bright_red.light.hex }};
+  --ansi10: {{ colors.terminal_bright_green.light.hex }};
+  --ansi11: {{ colors.terminal_bright_yellow.light.hex }};
+  --ansi12: {{ colors.terminal_bright_blue.light.hex }};
+  --ansi13: {{ colors.terminal_bright_magenta.light.hex }};
+  --ansi14: {{ colors.terminal_bright_cyan.light.hex }};
+  --ansi15: {{ colors.terminal_bright_white.light.hex }};
+}

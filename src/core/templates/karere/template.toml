@@ -1,8 +1,13 @@
 [catalog.karere]
-name = "Karere Custom CSS"
+name = "Karere"
 category = "chat"
 
 [templates.karere]
 input_path = "karere.css"
-output_path = "$XDG_CONFIG_HOME/karere/custom.css"
-requires_path = "$XDG_CONFIG_HOME/karere"
+output_path = "$XDG_CONFIG_HOME/io.github.tobagin.karere/user.css"
+requires_path = "$XDG_CONFIG_HOME/io.github.tobagin.karere"
+
+[templates.karere-flatpak]
+input_path = "karere.css"
+output_path = "~/.var/app/io.github.tobagin.karere/config/io.github.tobagin.karere/user.css"
+requires_path = "~/.var/app/io.github.tobagin.karere"
